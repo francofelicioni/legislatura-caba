@@ -87,7 +87,7 @@ const COMISIONES = [
       },
       {
         "nombre": "Vanina Biasi",
-        "bloque": "FIT",
+        "bloque": "Frente de Izquierda de los Trabajadores / PO",
         "foto": "https://parlamentaria.legislatura.gob.ar/uploads/imagenes/legislador/M_b9baac06-19be-42c7-9445-34aa3c1012da.JPG"
       }
     ],
@@ -102,7 +102,7 @@ const COMISIONES = [
     "nombre": "Asuntos Constitucionales",
     "miembros": 15,
     "articulo": "Art. 112",
-    "presidente": "Nicolás Pakgojz",
+    "presidente": "Nicolas Pakgojz",
     "vice1": "Laura Alonso",
     "vice2": "Graciana Peñafort",
     "director": "",
@@ -287,7 +287,7 @@ const COMISIONES = [
     "miembros": 11,
     "articulo": "175.2",
     "presidente": "Matías Lammens",
-    "vice1": "Pilar Ramirez",
+    "vice1": "Maria del Pilar Ramirez",
     "vice2": "Gimena Villafruela",
     "director": "",
     "fecha": "",
@@ -548,9 +548,9 @@ const COMISIONES = [
         "foto": "https://parlamentaria.legislatura.gob.ar/uploads/imagenes/legislador/M_0cba420a-d5e6-4074-9e16-f2292bf0839c.JPG"
       },
       {
-        "nombre": "Andrea D'Atri",
-        "bloque": "FIT",
-        "foto": "https://parlamentaria.legislatura.gob.ar/uploads/imagenes/legislador/M_dc8ecdf3-0abe-469f-a5a0-24e0a4063ef1.jpg"
+        "nombre": "Amanda Martin",
+        "bloque": "PTS Frente de Izq-Unidad",
+        "foto": ""
       }
     ],
     "prioridad": 1,
@@ -564,9 +564,9 @@ const COMISIONES = [
     "nombre": "Presupuesto, Hacienda, Adm. Financiera y Pol. Tributaria",
     "miembros": 23,
     "articulo": "Art. 114",
-    "presidente": "Waldo Wolff",
+    "presidente": "Waldo Wolf",
     "vice1": "Claudia Neira",
-    "vice2": "Nicolás Pakgojz",
+    "vice2": "Nicolas Pakgojz",
     "director": "Sofía Sant",
     "fecha": "Martes 15hs",
     "reunion_asesores": "",
@@ -691,7 +691,10 @@ const COMISIONES = [
       }
     ],
     "prioridad": 2,
-    "drive": null
+    "drive": {
+      "url": "https://drive.google.com/drive/folders/1M94vXEdoy6veIVtesycf9CUSGq5HyNWx?usp=sharing",
+      "label": "Carpeta Drive"
+    }
   },
   {
     "numero": "14",
@@ -699,8 +702,8 @@ const COMISIONES = [
     "miembros": 15,
     "articulo": "Art. 122",
     "presidente": "Edgardo Alifraco",
-    "vice1": "Barbara Rossen",
-    "vice2": "Dario Nieto",
+    "vice1": "Bárbara Rossen",
+    "vice2": "Darío Nieto",
     "director": "Andrea Radice?",
     "fecha": "Martes",
     "reunion_asesores": "",
@@ -785,7 +788,10 @@ const COMISIONES = [
       }
     ],
     "prioridad": 2,
-    "drive": null
+    "drive": {
+      "url": "https://drive.google.com/drive/folders/144Wo4Vi4Cpm05VSjtH0ZPbkgydVOWz5J?usp=sharing",
+      "label": "Carpeta Drive"
+    }
   },
   {
     "numero": "8",
@@ -879,7 +885,10 @@ const COMISIONES = [
       }
     ],
     "prioridad": 2,
-    "drive": null
+    "drive": {
+      "url": "https://drive.google.com/drive/folders/1xJU7Jtm7Hg3Lcrl_AtVduNsU0SAbK56b?usp=sharing",
+      "label": "Carpeta Drive"
+    }
   },
   {
     "numero": "10",
@@ -1047,7 +1056,10 @@ const COMISIONES = [
       }
     ],
     "prioridad": 2,
-    "drive": null
+    "drive": {
+      "url": "https://drive.google.com/drive/folders/1g5UkFARyXa6p5lwceWYN4dgWG0MFwBGK?usp=sharing",
+      "label": "Carpeta Drive"
+    }
   },
   {
     "numero": "13",
@@ -1141,7 +1153,10 @@ const COMISIONES = [
       }
     ],
     "prioridad": 4,
-    "drive": null
+    "drive": {
+      "url": "https://drive.google.com/drive/folders/1yAhmQgBe7ODwX84-tkq3RjdI9WsVw2Jn?usp=sharing",
+      "label": "Carpeta Drive"
+    }
   },
   {
     "numero": "16",
@@ -1149,7 +1164,7 @@ const COMISIONES = [
     "miembros": 13,
     "articulo": "Art. 124",
     "presidente": "Rebeca Fleitas",
-    "vice1": "Guillermo Suarez",
+    "vice1": "Guillermo Suárez",
     "vice2": "Delfina Velazquez",
     "director": "Roberto Campos",
     "fecha": "",
@@ -1307,7 +1322,7 @@ const COMISIONES = [
     "miembros": 11,
     "articulo": "Art. 120",
     "presidente": "Berenice Iañez",
-    "vice1": "Guillermo Suarez",
+    "vice1": "Guillermo Suárez",
     "vice2": "",
     "director": "Fabian Toscas",
     "fecha": "Martes 12.30hs",
@@ -1363,7 +1378,7 @@ const COMISIONES = [
       },
       {
         "nombre": "Vanina Biasi",
-        "bloque": "FIT",
+        "bloque": "Frente de Izquierda de los Trabajadores / PO",
         "foto": "https://parlamentaria.legislatura.gob.ar/uploads/imagenes/legislador/M_b9baac06-19be-42c7-9445-34aa3c1012da.JPG"
       },
       {
@@ -1380,7 +1395,7 @@ const COMISIONES = [
     "nombre": "Protección y Uso del Espacio Público",
     "miembros": 9,
     "articulo": "Art. 128",
-    "presidente": "Ignacio José Parera",
+    "presidente": "Juan Ignacio Fernández",
     "vice1": "Mariana Gonzalez",
     "vice2": "",
     "director": "",
@@ -1437,7 +1452,10 @@ const COMISIONES = [
       }
     ],
     "prioridad": 4,
-    "drive": null
+    "drive": {
+      "url": "https://drive.google.com/drive/folders/1GaNxWGXTHlD_Yag-1Wjocj23gQGsuY8Y?usp=sharing",
+      "label": "Carpeta Drive"
+    }
   },
   {
     "numero": "25",
@@ -1445,7 +1463,7 @@ const COMISIONES = [
     "miembros": 9,
     "articulo": "Art. 131",
     "presidente": "Francisco Loupias",
-    "vice1": "Juan Fernández",
+    "vice1": "Juan Ignacio Fernández",
     "vice2": "Juan Modarelli",
     "director": "Mauro Falcone",
     "fecha": "Miércoles 13hs",
@@ -1563,7 +1581,7 @@ const COMISIONES = [
     "miembros": 7,
     "articulo": "Art. 119 bis",
     "presidente": "Patricia Glize",
-    "vice1": "Pitu Salvatierra",
+    "vice1": "Alejandro Pitu Salvatierra",
     "vice2": "",
     "director": "",
     "fecha": "",
@@ -1616,7 +1634,7 @@ const COMISIONES = [
     "nombre": "Desarrollo Económico, Mercosur y Políticas de Empleo",
     "miembros": 13,
     "articulo": "Art. 123",
-    "presidente": "Silvia Imás",
+    "presidente": "Silvia Imas",
     "vice1": "Francisco Caporiccio",
     "vice2": "Pablo Donati",
     "director": "",
@@ -1702,7 +1720,7 @@ const COMISIONES = [
     "articulo": "Art. 115",
     "presidente": "Andrés La Blunda",
     "vice1": "Francisco Loupias",
-    "vice2": "Andrea DAtri",
+    "vice2": "Amanda Martin",
     "director": "Silvia Álvarez",
     "fecha": "martes 12hs",
     "reunion_asesores": "lunes 11hs",
@@ -1767,13 +1785,13 @@ const COMISIONES = [
       },
       {
         "nombre": "Vanina Biasi",
-        "bloque": "FIT",
+        "bloque": "Frente de Izquierda de los Trabajadores / PO",
         "foto": "https://parlamentaria.legislatura.gob.ar/uploads/imagenes/legislador/M_b9baac06-19be-42c7-9445-34aa3c1012da.JPG"
       },
       {
-        "nombre": "Andrea D'Atri",
-        "bloque": "FIT",
-        "foto": "https://parlamentaria.legislatura.gob.ar/uploads/imagenes/legislador/M_dc8ecdf3-0abe-469f-a5a0-24e0a4063ef1.jpg"
+        "nombre": "Amanda Martin",
+        "bloque": "PTS Frente de Izq-Unidad",
+        "foto": ""
       }
     ],
     "prioridad": 5,
@@ -1786,7 +1804,7 @@ const COMISIONES = [
     "articulo": "Art. 125",
     "presidente": "Delfina Velazquez",
     "vice1": "Guadalupe Tagliaferri",
-    "vice2": "Silvia Lospenatto",
+    "vice2": "Silvia Gabriela Lospennato",
     "director": "Sofía Amarillo",
     "fecha": "Martes 14hs",
     "reunion_asesores": "",
@@ -1846,13 +1864,13 @@ const COMISIONES = [
       },
       {
         "nombre": "Vanina Biasi",
-        "bloque": "FIT",
+        "bloque": "Frente de Izquierda de los Trabajadores / PO",
         "foto": "https://parlamentaria.legislatura.gob.ar/uploads/imagenes/legislador/M_b9baac06-19be-42c7-9445-34aa3c1012da.JPG"
       },
       {
-        "nombre": "Andrea D'Atri",
-        "bloque": "FIT",
-        "foto": "https://parlamentaria.legislatura.gob.ar/uploads/imagenes/legislador/M_dc8ecdf3-0abe-469f-a5a0-24e0a4063ef1.jpg"
+        "nombre": "Amanda Martin",
+        "bloque": "PTS Frente de Izq-Unidad",
+        "foto": ""
       },
       {
         "nombre": "Eugenio Casielles",
@@ -1861,7 +1879,10 @@ const COMISIONES = [
       }
     ],
     "prioridad": 5,
-    "drive": null
+    "drive": {
+      "url": "https://drive.google.com/drive/folders/1dq5PlUtjpO-IKjXC4K_cIyr1-PHUZhfU?usp=sharing",
+      "label": "Carpeta Drive"
+    }
   },
   {
     "numero": "19",
@@ -1953,7 +1974,7 @@ const COMISIONES = [
     "miembros": 13,
     "articulo": "Art. 130",
     "presidente": "Victoria Freire",
-    "vice1": "Rocío Figueroa",
+    "vice1": "Rocio Figueroa",
     "vice2": "Marcelo Ernst",
     "director": "Julieta Eva Neuman",
     "fecha": "",
@@ -2037,7 +2058,7 @@ const COMISIONES = [
     "miembros": 11,
     "articulo": "Art. 129",
     "presidente": "Alejandro Grillo",
-    "vice1": "Mati Lopez",
+    "vice1": "Matías López",
     "vice2": "Sandra Rey",
     "director": "Marilina Velazquez Valencia",
     "fecha": "",
@@ -2103,7 +2124,10 @@ const COMISIONES = [
       }
     ],
     "prioridad": 5,
-    "drive": null
+    "drive": {
+      "url": "https://drive.google.com/drive/folders/1jeqlzl82rHEiL76rE7buWpPndfhXA6ZV?usp=sharing",
+      "label": "Carpeta Drive"
+    }
   },
   {
     "numero": "21",
@@ -2239,7 +2263,7 @@ const COMISIONES = [
     "miembros": 7,
     "articulo": "Art. 126",
     "presidente": "Leandro Santoro",
-    "vice1": "Guillermo Suarez",
+    "vice1": "Guillermo Suárez",
     "vice2": "",
     "director": "Rodrigo Cilenti",
     "fecha": "lunes 12hs",

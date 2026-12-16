@@ -10,9 +10,13 @@ function getClient() {
 
 async function cargarNotas(tabla, campo, valor) {
   const c = getClient(); if (!c) return [];
-  const { data, error } = await c.from(tabla).select('*').eq(campo, valor).order('fecha', { ascending: false });
-  if (error) { console.error(error); return []; }
-  return data || [];
+  try {
+    const consulta = c.from(tabla).select('*').eq(campo, valor).order('fecha', { ascending: false });
+    const espera = new Promise((_, rej) => setTimeout(() => rej(new Error('Tiempo de espera agotado')), 8000));
+    const { data, error } = await Promise.race([consulta, espera]);
+    if (error) { console.error(error); return []; }
+    return data || [];
+  } catch (e) { console.error(e); return []; }
 }
 
 async function guardarNota(tabla, campos) {

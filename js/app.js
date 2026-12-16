@@ -6,7 +6,8 @@ const BLOQUES_CFG = {
   "Vamos por Más":           { color:"#F59E0B", bg:"#FFFBEB", bancas:12, jefe:"Silvia Lospennato",     abrev:"VxM"    },
   "Confianza y Desarrollo":  { color:"#10B981", bg:"#F0FFF8", bancas:6,  jefe:"Emmanuel Ferrario",     abrev:"CyD"    },
   "UCR":                     { color:"#EF4444", bg:"#FFF5F5", bancas:5,  jefe:"Manuela Thourte",       abrev:"UCR"    },
-  "FIT":                     { color:"#9B9B9B", bg:"#F7F7F7", bancas:2,  jefe:"Vanina Biasi / D'Atri", abrev:"FIT"    },
+  "Frente de Izquierda de los Trabajadores / PO": { color:"#9B9B9B", bg:"#F7F7F7", bancas:1,  jefe:"Vanina Biasi",           abrev:"PO",  chip:"PO"  },
+  "PTS Frente de Izq-Unidad":           { color:"#9B9B9B", bg:"#F7F7F7", bancas:1,  jefe:"Andrea D'Atri",          abrev:"PTS", chip:"PTS" },
   "Transformación":          { color:"#9B9B9B", bg:"#F7F7F7", bancas:1,  jefe:"Eugenio Casielles",     abrev:"Rep."   },
 };
 
@@ -17,6 +18,25 @@ function getBloqueStyle(b) {
 function getBloqueBucket(b) {
   for (const k of Object.keys(BLOQUES_CFG)) { if (b && b.includes(k)) return k; }
   return b;
+}
+function chipLabel(b) {
+  const k = getBloqueBucket(b);
+  return (BLOQUES_CFG[k] && BLOQUES_CFG[k].chip) || k;
+}
+function escHtml(s) {
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+// Fotos: si FOTOS_LOCALES está activo se leen de img/, con la remota como respaldo
+function fotoSrc(url) {
+  if (!url) return '';
+  return window.FOTOS_LOCALES ? 'img/' + url.split('/').pop().toLowerCase() : url;
+}
+function fotoError(img) {
+  const remoto = img.dataset.remoto;
+  if (remoto && img.src !== remoto && !img.dataset.reintento) { img.dataset.reintento = '1'; img.src = remoto; return; }
+  img.style.display = 'none';
+  if (img.nextElementSibling) img.nextElementSibling.style.display = 'flex';
+  else if (img.parentElement) img.parentElement.textContent = img.dataset.iniciales || '';
 }
 function initials(n) {
   return (n||'').split(' ').filter(w=>w.length>2).slice(0,2).map(w=>w[0]).join('');
@@ -90,7 +110,20 @@ Object.entries(BLOQUES_CFG).forEach(([nombre, cfg]) => {
 });
 
 // ── NAV ───────────────────────────────────────────────────────────────────
+const navEl = document.querySelector('nav');
+const navBurger = document.getElementById('navBurger');
+function closeNavMenu() {
+  navEl.classList.remove('open');
+  navBurger.setAttribute('aria-expanded', 'false');
+  navBurger.textContent = '☰';
+}
+navBurger.addEventListener('click', () => {
+  const open = navEl.classList.toggle('open');
+  navBurger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  navBurger.textContent = open ? '✕' : '☰';
+});
 function switchPage(id) {
+  closeNavMenu();
   document.querySelectorAll('.page').forEach(p => p.classList.remove('on'));
   document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('on'));
   document.getElementById('page-' + id).classList.add('on');
@@ -110,7 +143,7 @@ const filterBar = document.getElementById('filterBar');
 ['Todos', ...Object.keys(BLOQUES_CFG)].forEach(f => {
   const btn = document.createElement('button');
   btn.className = 'fbtn' + (f === 'Todos' ? ' on' : '');
-  btn.textContent = f;
+  btn.textContent = (BLOQUES_CFG[f] && BLOQUES_CFG[f].chip) || f;
   btn.dataset.bloque = f;
   btn.addEventListener('click', function() {
     activeFilter = f;
@@ -153,14 +186,14 @@ function renderGrid() {
       `<span class="tag">${t.split(':')[0].split('/')[0].trim().slice(0, 22)}</span>`
     ).join('');
     const avatarHtml = leg.foto
-      ? `<img class="card-photo" src="${leg.foto}" alt="${leg.nombre}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      ? `<img class="card-photo" src="${fotoSrc(leg.foto)}" data-remoto="${leg.foto}" referrerpolicy="no-referrer" loading="lazy" decoding="async" alt="${leg.nombre}" onerror="fotoError(this)">
          <div class="card-avatar" style="display:none">${initials(leg.nombre)}</div>`
       : `<div class="card-avatar">${initials(leg.nombre)}</div>`;
     card.innerHTML = `
       <div class="card-avatar-wrap">${avatarHtml}</div>
       <div class="card-body">
         <div class="card-name">${leg.nombre}</div>
-        <span class="chip" style="background:${st.bg};color:${st.color}">${getBloqueBucket(leg.bloque)}</span>
+        <span class="chip" style="background:${st.bg};color:${st.color}">${chipLabel(leg.bloque)}</span>
         ${since ? `<div class="card-since">${since}</div>` : ''}
         ${temas ? `<div class="tags">${temas}</div>` : ''}
       </div>`;
@@ -178,7 +211,7 @@ async function openPanel(idx) {
   document.getElementById('panelTitle').textContent = leg.nombre;
   const hero = document.getElementById('panelHero');
   if (leg.foto) {
-    hero.innerHTML = `<img src="${leg.foto}" alt="${leg.nombre}" style="width:100%;height:100%;object-fit:cover;object-position:top" onerror="this.parentElement.textContent='${initials(leg.nombre)}'">`;
+    hero.innerHTML = `<img src="${fotoSrc(leg.foto)}" data-remoto="${leg.foto}" referrerpolicy="no-referrer" loading="lazy" decoding="async" alt="${leg.nombre}" style="width:100%;height:100%;object-fit:cover;object-position:top" data-iniciales="${initials(leg.nombre)}" onerror="fotoError(this)">`;
   } else {
     hero.textContent = initials(leg.nombre);
   }
@@ -222,20 +255,7 @@ async function openPanel(idx) {
     }
   }
 
-  // Notas desde Supabase
-  const myNotes = await cargarNotas('notas', 'legislador', leg.nombre);
-  if (myNotes.length) {
-    html += `<div class="sec"><div class="sec-label blue2">Notas del equipo</div><ul class="items blue2">`;
-    myNotes.forEach(n => {
-      const fecha = new Date(n.fecha).toLocaleDateString('es-AR', {day:'2-digit',month:'2-digit',year:'2-digit'});
-      html += `<li data-nota-id="${n.id}">
-        ${n.autor ? `<b>${n.autor}:</b> ` : ''}${n.texto}
-        <span style="color:#94a3b8;font-size:.7rem;margin-left:6px">${fecha}</span>
-        <button onclick="borrarNotaLeg('${n.id}',${idx})" style="float:right;background:none;border:none;color:#f87171;cursor:pointer;font-size:.72rem;padding:0 4px">✕</button>
-      </li>`;
-    });
-    html += `</ul></div>`;
-  }
+  html += '<div id="notasLegWrap"></div>';
 
   document.getElementById('panelBody').innerHTML = html;
   document.getElementById('noteText').value = '';
@@ -246,6 +266,26 @@ async function openPanel(idx) {
   document.getElementById('gridWrap').classList.add('pushed');
   document.querySelector('.panel-scroll').scrollTop = 0;
   document.querySelectorAll('.card').forEach(c => c.classList.toggle('active', +c.dataset.idx === idx));
+  renderNotasLeg(idx);
+}
+
+async function renderNotasLeg(idx) {
+  const wrap = document.getElementById('notasLegWrap');
+  if (!wrap) return;
+  wrap.innerHTML = '<p class="empty" style="margin-top:4px">Cargando notas…</p>';
+  const notas = await cargarNotas('notas', 'legislador', DATA[idx].nombre);
+  if (activeIdx !== idx) return;                 // ya abrió otro legislador
+  const w = document.getElementById('notasLegWrap');
+  if (!w) return;
+  if (!notas.length) { w.innerHTML = ''; return; }
+  w.innerHTML = '<div class="sec"><div class="sec-label blue2">Notas del equipo</div><ul class="items blue2">' +
+    notas.map(n => {
+      const fecha = new Date(n.fecha).toLocaleDateString('es-AR', {day:'2-digit',month:'2-digit',year:'2-digit'});
+      return `<li>${n.autor ? `<b>${escHtml(n.autor)}:</b> ` : ''}${escHtml(n.texto)}
+        <span style="color:#94a3b8;font-size:.7rem;margin-left:6px">${fecha}</span>
+        <button onclick="borrarNotaLeg('${n.id}',${idx})" style="float:right;background:none;border:none;color:#f87171;cursor:pointer;font-size:.72rem;padding:0 4px">✕</button>
+      </li>`;
+    }).join('') + '</ul></div>';
 }
 
 function closePanel() {
@@ -277,7 +317,7 @@ document.getElementById('saveNote').addEventListener('click', async () => {
   if (result) {
     document.getElementById('noteText').value = '';
     document.getElementById('noteAuthor').value = '';
-    await openPanel(activeIdx);
+    await renderNotasLeg(activeIdx);
   } else {
     alert('Error al guardar la nota. Revisá la conexión.');
   }
@@ -286,7 +326,7 @@ document.getElementById('saveNote').addEventListener('click', async () => {
 async function borrarNotaLeg(id, idx) {
   if (!confirm('¿Eliminar esta nota?')) return;
   const ok = await eliminarNota('notas', id);
-  if (ok) await openPanel(idx);
+  if (ok) await renderNotasLeg(idx);
 }
 
 // ── Init ───────────────────────────────────────────────────────────────────

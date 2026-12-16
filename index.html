@@ -13,14 +13,10 @@
 
 <nav>
   <div class="nav-logo">LEGISLATURA <small>Ciudad de Buenos Aires</small></div>
-  <button class="nav-burger" id="navBurger" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks">
-    <span></span><span></span><span></span>
-  </button>
-  <div class="nav-links" id="navLinks">
-    <button class="nav-tab on" data-page="home">🏛 Inicio</button>
-    <button class="nav-tab" data-page="directorio">👥 Directorio</button>
-    <button class="nav-tab" data-page="comisiones">📋 Comisiones</button>
-  </div>
+  <button class="nav-burger" id="navBurger" aria-label="Abrir menú" aria-expanded="false">☰</button>
+  <button class="nav-tab on" data-page="home">🏛 Inicio</button>
+  <button class="nav-tab" data-page="directorio">👥 Directorio</button>
+  <button class="nav-tab" data-page="comisiones">📋 Comisiones</button>
 </nav>
 
 <!-- ══ HOME ══ -->
@@ -129,9 +125,9 @@
       <circle cx="395.6" cy="112.3" r="10" fill="#EF4444" stroke="#fff" stroke-width="2" class="seat" data-bloque="UCR"/>
       <circle cx="447.5" cy="133.8" r="10" fill="#EF4444" stroke="#fff" stroke-width="2" class="seat" data-bloque="UCR"/>
       <circle cx="492.0" cy="168.0" r="10" fill="#EF4444" stroke="#fff" stroke-width="2" class="seat" data-bloque="UCR"/>
-      <circle cx="526.2" cy="212.5" r="10" fill="#9B9B9B" stroke="#fff" stroke-width="2" class="seat" data-bloque="Monobloques (FIT / Rep.)"/>
-      <circle cx="547.7" cy="264.4" r="10" fill="#9B9B9B" stroke="#fff" stroke-width="2" class="seat" data-bloque="Monobloques (FIT / Rep.)"/>
-      <circle cx="555.0" cy="320.0" r="10" fill="#9B9B9B" stroke="#fff" stroke-width="2" class="seat" data-bloque="Monobloques (FIT / Rep.)"/>
+      <circle cx="526.2" cy="212.5" r="10" fill="#9B9B9B" stroke="#fff" stroke-width="2" class="seat" data-bloque="Monobloques (PO / PTS / Rep.)"/>
+      <circle cx="547.7" cy="264.4" r="10" fill="#9B9B9B" stroke="#fff" stroke-width="2" class="seat" data-bloque="Monobloques (PO / PTS / Rep.)"/>
+      <circle cx="555.0" cy="320.0" r="10" fill="#9B9B9B" stroke="#fff" stroke-width="2" class="seat" data-bloque="Monobloques (PO / PTS / Rep.)"/>
     </svg>
 
     <!-- Leyenda interactiva -->
@@ -161,9 +157,9 @@
         <span class="legend-label">Ciudadanos Unidos – UCR</span>
         <span class="legend-count">5</span>
       </div>
-      <div class="legend-item" data-bloque="Monobloques (FIT / Rep.)">
+      <div class="legend-item" data-bloque="Monobloques (PO / PTS / Rep.)">
         <div class="legend-dot" style="background:#9B9B9B"></div>
-        <span class="legend-label">Monobloques (FIT / Rep.)</span>
+        <span class="legend-label">Monobloques (PO / PTS / Rep.)</span>
         <span class="legend-count">3</span>
       </div>
     </div>
@@ -252,6 +248,7 @@
   <!-- Supabase SDK -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <!-- Datos -->
+  <script src="js/config.js"></script>
   <script src="js/data.js"></script>
   <script src="js/comisiones.js"></script>
   <!-- Supabase notes -->

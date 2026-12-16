@@ -1246,7 +1246,7 @@ const DATA = [
   },
   {
     "nombre": "Andrea D'Atri",
-    "bloque": "FIT",
+    "bloque": "PTS Frente de Izq-Unidad",
     "referente": "Ella misma / Myriam Bregman",
     "mandato": "hasta 2027",
     "resumen": [
@@ -1271,7 +1271,7 @@ const DATA = [
   },
   {
     "nombre": "Vanina Biasi",
-    "bloque": "FIT",
+    "bloque": "Frente de Izquierda de los Trabajadores / PO",
     "referente": "Ella misma",
     "mandato": "hasta 2029",
     "resumen": [
